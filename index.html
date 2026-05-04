@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>宠物情感记录</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <header class="app-header">
+            <h1 id="pageTitle">🐾 宠物情感记录</h1>
+            <div class="header-actions">
+                <button class="icon-btn" id="filterBtn" onclick="toggleFilter()">🔍</button>
+            </div>
+        </header>
+
+        <main class="main-content" id="mainContent">
+            <div id="homePage" class="page active">
+                <div class="filter-bar" id="filterBar" style="display: none;">
+                    <select id="filterPet" onchange="applyFilter()">
+                        <option value="">全部宠物</option>
+                    </select>
+                    <input type="date" id="filterDate" onchange="applyFilter()">
+                    <button class="btn-text" onclick="clearFilter()">清除筛选</button>
+                </div>
+                <div id="recordsList" class="records-list"></div>
+                <div id="emptyRecords" class="empty-state">
+                    <div class="empty-icon">📷</div>
+                    <p>还没有记录</p>
+                    <p class="empty-hint">点击下方 + 按钮发布第一条记录</p>
+                </div>
+            </div>
+
+            <div id="petsPage" class="page">
+                <div class="section-header">
+                    <h2>我的宠物</h2>
+                    <button class="btn-primary" onclick="showAddPetModal()">+ 添加宠物</button>
+                </div>
+                <div id="petsList" class="pets-grid"></div>
+                <div id="emptyPets" class="empty-state">
+                    <div class="empty-icon">🐾</div>
+                    <p>还没有添加宠物</p>
+                    <p class="empty-hint">添加你的第一个宠物伙伴吧</p>
+                </div>
+            </div>
+
+            <div id="petDetailPage" class="page">
+                <div class="pet-profile" id="petProfile"></div>
+                <div class="section-header">
+                    <h3>成长记录</h3>
+                </div>
+                <div id="petRecordsList" class="records-list"></div>
+            </div>
+
+            <div id="collectionsPage" class="page">
+                <div class="section-header">
+                    <h2>我的合集</h2>
+                    <button class="btn-primary" onclick="showAddCollectionModal()">+ 创建合集</button>
+                </div>
+                <div id="collectionsList" class="collections-list"></div>
+                <div id="emptyCollections" class="empty-state">
+                    <div class="empty-icon">�</div>
+                    <p>还没有合集</p>
+                    <p class="empty-hint">将相关记录整理成合集吧</p>
+                </div>
+            </div>
+
+            <div id="collectionDetailPage" class="page">
+                <div class="collection-header" id="collectionHeader"></div>
+                <div id="collectionRecordsList" class="records-list"></div>
+            </div>
+
+            <div id="expensesPage" class="page">
+                <div class="expense-summary" id="expenseSummary">
+                    <div class="summary-card">
+                        <span class="summary-label">本月开销</span>
+                        <span class="summary-value" id="monthExpense">¥0</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">总开销</span>
+                        <span class="summary-value" id="totalExpense">¥0</span>
+                    </div>
+                </div>
+                <div class="section-header">
+                    <h2>开销记录</h2>
+                    <button class="btn-primary" onclick="showAddExpenseModal()">+ 记一笔</button>
+                </div>
+                <div id="expensesList" class="expenses-list"></div>
+                <div id="emptyExpenses" class="empty-state">
+                    <div class="empty-icon">💰</div>
+                    <p>还没有开销记录</p>
+                    <p class="empty-hint">记录养宠的开销吧</p>
+                </div>
+            </div>
+        </main>
+
+        <button class="fab" id="fabBtn" onclick="showCreateModal()">+</button>
+
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-page="home" onclick="switchPage('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">首页</span>
+            </button>
+            <button class="nav-item" data-page="pets" onclick="switchPage('pets')">
+                <span class="nav-icon">🐾</span>
+                <span class="nav-label">宠物</span>
+            </button>
+            <button class="nav-item" data-page="collections" onclick="switchPage('collections')">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">合集</span>
+            </button>
+            <button class="nav-item" data-page="expenses" onclick="switchPage('expenses')">
+                <span class="nav-icon">💰</span>
+                <span class="nav-label">开销</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" style="display: none;" onclick="closeModal(event)">
+        <div class="modal" id="modalContent" onclick="event.stopPropagation()">
+        </div>
+    </div>
+
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

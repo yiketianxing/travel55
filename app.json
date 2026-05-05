@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/onboarding/onboarding",
+    "pages/result/result",
+    "pages/detail/detail",
+    "pages/edit-trip/edit-trip",
+    "pages/travel-tracks/travel-tracks"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#E6E6FA",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于规划路线"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "#8E8E93",
+    "selectedColor": "#B8A8D8",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/onboarding/onboarding",
+        "text": "规划",
+        "iconPath": "images/plan.png",
+        "selectedIconPath": "images/plan-active.png"
+      },
+      {
+        "pagePath": "pages/edit-trip/edit-trip",
+        "text": "行程",
+        "iconPath": "images/trip.png",
+        "selectedIconPath": "images/trip-active.png"
+      },
+      {
+        "pagePath": "pages/travel-tracks/travel-tracks",
+        "text": "旅迹",
+        "iconPath": "images/tracks.png",
+        "selectedIconPath": "images/tracks-active.png"
+      }
+    ]
+  }
+}

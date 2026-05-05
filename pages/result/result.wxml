@@ -1,0 +1,151 @@
+<view class="result-page">
+  <view class="map-container {{isMapFullscreen ? 'fullscreen' : ''}}">
+    <map 
+      id="tripMap"
+      class="trip-map"
+      latitude="{{mapCenter.lat}}"
+      longitude="{{mapCenter.lng}}"
+      scale="{{isMapFullscreen ? 5 : 10}}"
+      markers="{{markers}}"
+      polyline="{{polyline}}"
+      show-location
+    ></map>
+    
+    <view class="top-controls" wx:if="{{!isMapFullscreen}}">
+      <view class="glass-button back-btn" bindtap="handleBack">
+        <text class="btn-icon">←</text>
+      </view>
+    </view>
+
+    <view class="map-fullscreen-btn" bindtap="toggleMapFullscreen">
+      <text class="fullscreen-icon">{{isMapFullscreen ? '⇩' : '⇪'}}</text>
+    </view>
+  </view>
+
+  <view 
+    class="bottom-sheet {{isSheetExpanded ? 'expanded' : ''}} {{isSheetHidden ? 'hidden' : ''}}"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+  >
+    <view class="sheet-handle-area" catchtap="toggleSheet">
+      <view class="sheet-handle"></view>
+    </view>
+    
+    <view class="sheet-content">
+      <view class="sheet-header">
+        <text class="sheet-title">{{tripData.title}}</text>
+        <text class="sheet-subtitle">{{tripData.subtitle}}</text>
+        <text class="route-info">🚗 {{tripData.route.distance}} · ⏱ {{tripData.route.duration}}</text>
+      </view>
+      
+      <scroll-view class="itinerary-list" scroll-y>
+        <view 
+          wx:for="{{tripData.itinerary}}" 
+          wx:key="id"
+          class="itinerary-card glass-card"
+          data-item="{{item}}"
+          catchtap="openPOIDetail"
+        >
+          <image 
+            class="card-image" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+          ></image>
+          <view class="card-info">
+            <view class="card-header">
+              <text class="card-index">Day {{item.day}}</text>
+              <text class="card-title">{{item.title}}</text>
+            </view>
+            <text class="card-duration">⏰ {{item.duration}}</text>
+            <text class="card-desc">{{item.description}}</text>
+            <text class="card-address">📍 {{item.address}}</text>
+          </view>
+          <view 
+            class="nav-button" 
+            data-item="{{item}}"
+            catchtap="openLocation"
+          >
+            <text class="nav-icon">↗</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="ai-fab" catchtap="openAIDialog">
+    <text class="ai-icon">✨AI</text>
+  </view>
+
+  <view wx:if="{{showAIDialog}}" class="ai-dialog-overlay visible" catchtap="closeAIDialog">
+    <view class="ai-dialog" catchtap="preventBubble">
+      <view class="dialog-header">
+        <view class="dialog-title-area">
+          <view class="dialog-avatar">✨</view>
+          <view>
+            <text class="dialog-title">旅行助手</text>
+            <text class="dialog-subtitle">随时为您服务</text>
+          </view>
+        </view>
+        <view class="close-btn" catchtap="closeAIDialog">
+          <text>✕</text>
+        </view>
+      </view>
+      
+      <scroll-view class="chat-messages" scroll-y scroll-top="{{chatScrollTop}}">
+        <view wx:for="{{chatHistory}}" wx:key="id" class="chat-message {{item.isUser ? 'user' : 'assistant'}}">
+          <view class="message-content">
+            <view class="message-bubble">
+              <text class="message-text">{{item.content}}</text>
+            </view>
+            <view wx:if="{{item.restaurants}}" class="restaurant-list">
+              <view wx:for="{{item.restaurants}}" wx:for-item="rest" wx:key="name" class="restaurant-card" data-rest="{{rest}}" catchtap="navigateToRestaurant">
+                <image class="restaurant-image" src="{{rest.image}}" mode="aspectFill"></image>
+                <view class="restaurant-info">
+                  <text class="restaurant-name">{{rest.name}}</text>
+                  <text class="restaurant-rating">⭐ {{rest.rating}} · {{rest.type}}</text>
+                  <text class="restaurant-type">{{rest.address}}</text>
+                </view>
+                <view class="restaurant-nav-btn">↗</view>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <view wx:if="{{isAIProcessing}}" class="chat-message assistant">
+          <view class="message-content">
+            <view class="message-bubble">
+              <view class="typing-indicator">
+                <view class="dot"></view>
+                <view class="dot"></view>
+                <view class="dot"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      
+      <view class="quick-actions">
+        <view class="quick-action" catchtap="onQuickAction" data-action="餐厅">🍜 推荐餐厅</view>
+        <view class="quick-action" catchtap="onQuickAction" data-action="景点">🏛️ 景点详情</view>
+        <view class="quick-action" catchtap="onQuickAction" data-action="行程">📅 行程安排</view>
+        <view class="quick-action" catchtap="onQuickAction" data-action="美食">🍽️ 当地美食</view>
+      </view>
+      
+      <view class="dialog-input-area">
+        <input 
+          class="dialog-input"
+          type="text"
+          placeholder="输入您的问题..."
+          value="{{aiInput}}"
+          bindinput="handleAIInput"
+          confirm-type="send"
+          bindconfirm="handleAISend"
+        />
+        <view class="send-button" catchtap="handleAISend">
+          <text class="send-icon">➤</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,128 @@
+<view class="page-container">
+  <view class="header-section">
+    <text class="main-title">灵感旅迹</text>
+    <text class="sub-title">让AI帮你探索世界</text>
+  </view>
+
+  <view class="progress-container">
+    <view 
+      wx:for="{{totalSteps}}" 
+      wx:key="index"
+      class="progress-dot {{currentStep === index + 1 ? 'active' : ''}}"
+    ></view>
+  </view>
+
+  <view wx:if="{{!isLoading && !showError}}" class="card-container">
+    <view class="glass-card step-card">
+      <view wx:if="{{currentStep === 1}}" class="step-content">
+        <text class="step-title">出发地</text>
+        <input 
+          class="input-field"
+          placeholder="例如：北京"
+          value="{{departure}}"
+          data-field="departure"
+          bindinput="handleInputChange"
+        />
+        <button class="gradient-button main-btn" bindtap="nextStep">
+          <text>继续</text>
+          <text class="arrow">→</text>
+        </button>
+      </view>
+
+      <view wx:elif="{{currentStep === 2}}" class="step-content">
+        <text class="step-title">目的地</text>
+        <input 
+          class="input-field"
+          placeholder="例如：成都"
+          value="{{destination}}"
+          data-field="destination"
+          bindinput="handleInputChange"
+        />
+        <button class="gradient-button main-btn" bindtap="nextStep">
+          <text>继续</text>
+          <text class="arrow">→</text>
+        </button>
+      </view>
+
+      <view wx:elif="{{currentStep === 3}}" class="step-content">
+        <text class="step-title">完善行程细节</text>
+        <view class="input-group">
+          <text class="input-label">出行天数</text>
+          <input 
+            class="input-field"
+            placeholder="例如: 3"
+            type="number"
+            value="{{days}}"
+            data-field="days"
+            bindinput="handleInputChange"
+          />
+        </view>
+        <view class="input-group">
+          <text class="input-label">预算 (CNY)</text>
+          <input 
+            class="input-field"
+            placeholder="例如: 3000"
+            type="number"
+            value="{{budget}}"
+            data-field="budget"
+            bindinput="handleInputChange"
+          />
+        </view>
+        <button class="gradient-button magic-btn" bindtap="nextStep">
+          <text>✨</text>
+          <text>生成魔法行程</text>
+        </button>
+      </view>
+
+      <view wx:elif="{{currentStep === 4}}" class="step-content route-preview">
+        <text class="step-title">路线预览</text>
+        <view class="route-container">
+          <view class="location-item departure">
+            <view class="location-icon departure-icon">
+              <text class="pin-icon">📍</text>
+            </view>
+            <view class="location-info">
+              <text class="location-label">出发地</text>
+              <text class="location-name">{{departure}}</text>
+            </view>
+          </view>
+          <view class="connection-line">
+            <view class="dashed-line"></view>
+          </view>
+          <view class="location-item destination">
+            <view class="location-icon destination-icon">
+              <text class="pin-icon">📍</text>
+            </view>
+            <view class="location-info">
+              <text class="location-label">目的地</text>
+              <text class="location-name">{{destination}}</text>
+            </view>
+          </view>
+        </view>
+        <button class="gradient-button main-btn" bindtap="nextStep">
+          <text>确认路线</text>
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{currentStep > 1 && currentStep < 4}}" class="prev-btn-container">
+      <button class="glass-button prev-btn" bindtap="prevStep">
+        <text>← 返回上一步</text>
+      </button>
+    </view>
+  </view>
+
+  <view wx:elif="{{isLoading}}" class="loading-container">
+    <view class="glow-orb"></view>
+    <text class="loading-text">正在为您规划最佳路线...</text>
+  </view>
+
+  <view wx:elif="{{showError}}" class="error-container">
+    <view class="error-orb"></view>
+    <text class="error-title">生成失败</text>
+    <text class="error-message">{{errorMessage}}</text>
+    <button class="gradient-button retry-btn" bindtap="retryGenerate">
+      <text>重新生成</text>
+    </button>
+  </view>
+</view>

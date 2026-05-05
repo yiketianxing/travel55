@@ -1,0 +1,120 @@
+page {
+  background: linear-gradient(135deg, #E6E0F0 0%, #F5E6ED 40%, #E0F0ED 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #E6E0F0, #F5E6ED, #E0F0ED);
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-blur: 25px;
+  --border-white: rgba(255, 255, 255, 0.8);
+  --text-primary: #1D1D1F;
+  --text-secondary: #666666;
+  --text-gray: #8E8E93;
+  --gradient-start: #B8A8D8;
+  --gradient-middle: #E8B8CD;
+  --gradient-end: #A8D8CE;
+  --accent-gradient: linear-gradient(135deg, #B8A8D8, #E8B8CD, #A8D8CE);
+  --shadow-card: 0px 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-bottom-sheet: 0px -4px 24px rgba(0, 0, 0, 0.15);
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --radius-input: 16px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.gradient-button {
+  background: linear-gradient(135deg, #B8A8D8, #E8B8CD, #A8D8CE);
+  border-radius: 16px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #B8A8D8, #E8B8CD, #A8D8CE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.input-field {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 0 20px;
+  font-size: 16px;
+  color: #1D1D1F;
+}
+
+.input-field::placeholder {
+  color: #8E8E93;
+}
+
+.text-primary {
+  color: #1D1D1F;
+}
+
+.text-secondary {
+  color: #666666;
+}
+
+.text-gray {
+  color: #8E8E93;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes fade-in-out {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-fade {
+  animation: fade-in-out 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}

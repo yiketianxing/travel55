@@ -1,0 +1,97 @@
+<view wx:if="{{poi}}" class="detail-page">
+  <view class="back-btn" bindtap="goBack">
+    <text>← 返回</text>
+  </view>
+  
+  <image class="detail-image" src="{{poi.img || poi.image}}" mode="aspectFill"></image>
+  
+  <view class="detail-content">
+    <view class="detail-header">
+      <text class="detail-title">{{poi.title}}</text>
+      <view class="detail-meta">
+        <text class="meta-item duration">⏰ {{poi.duration}}</text>
+        <text wx:if="{{poi.category}}" class="meta-item category">{{poi.category}}</text>
+        <text class="meta-item rating">⭐ {{poi.rating || '4.5'}}</text>
+      </view>
+    </view>
+
+    <view class="info-card glass-card">
+      <view class="info-row">
+        <text class="info-label">📍 地址</text>
+        <text class="info-value">{{poi.address}}</text>
+      </view>
+      <view wx:if="{{poi.bestTime}}" class="info-row">
+        <text class="info-label">🌞 最佳时间</text>
+        <text class="info-value">{{poi.bestTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">💰 预算参考</text>
+        <text class="info-value">{{poi.estimatedCost || '100-200元'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">📝 景区介绍</text>
+      <view class="section-content">
+        <text class="desc-text">{{poi.detail || poi.description}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{poi.activities && poi.activities.length}}" class="section">
+      <text class="section-title">🎯 必玩项目（推荐玩法）</text>
+      <view class="section-content">
+        <view class="activities-list">
+          <view wx:for="{{poi.activities}}" wx:key="index" class="activity-item glass-card">
+            <view class="activity-header">
+              <text class="activity-icon">✨</text>
+              <text class="activity-text">{{item}}</text>
+            </view>
+            <text class="activity-tip">{{getActivityTip(item)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{poi.activitiesDetails}}" class="section">
+      <text class="section-title">🗺️ 游览路线建议</text>
+      <view class="section-content">
+        <view class="route-suggestion glass-card">
+          <text class="route-text">{{poi.activitiesDetails}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{poi.tips}}" class="section">
+      <text class="section-title">💡 实用贴士</text>
+      <view class="section-content">
+        <view class="tip-box glass-card">
+          <text class="tip-text">{{poi.tips}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">🍜 附近美食推荐</text>
+      <view class="section-content">
+        <view wx:for="{{nearbyRestaurants}}" wx:key="index" class="restaurant-item glass-card" data-rest="{{item}}" catchtap="navigateToRestaurant">
+          <view class="restaurant-main">
+            <text class="restaurant-name">{{item.name}}</text>
+            <text class="restaurant-distance">距景点约{{item.distance}}km</text>
+          </view>
+          <view class="restaurant-tags">
+            <text class="tag">{{item.type}}</text>
+            <text class="tag">人均{{item.price}}</text>
+            <text class="tag">⭐{{item.rating}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="nav-section">
+      <view class="navigate-btn" bindtap="openLocation">
+        <text class="nav-icon">📍</text>
+        <text>立即导航</text>
+      </view>
+    </view>
+  </view>
+</view>

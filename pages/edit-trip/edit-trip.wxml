@@ -1,0 +1,253 @@
+<view class="edit-trip-page">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="page-title">
+      <text>行程规划</text>
+    </view>
+  </view>
+
+  <view class="date-range-section">
+    <view class="date-row">
+      <view class="date-item-wrapper">
+        <text class="date-label">出发日期</text>
+        <picker mode="date" value="{{tripStartDate}}" bindchange="onStartDateChange">
+          <view class="date-picker-btn">
+            <text class="date-value">{{tripStartDateStr}}</text>
+            <text class="picker-icon">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="date-arrow">
+        <text>→</text>
+      </view>
+      <view class="date-item-wrapper">
+        <text class="date-label">返回日期</text>
+        <picker mode="date" value="{{tripEndDate}}" bindchange="onEndDateChange">
+          <view class="date-picker-btn">
+            <text class="date-value">{{tripEndDateStr}}</text>
+            <text class="picker-icon">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+    <view class="trip-days-info">
+      <text>共 {{totalDays}} 天行程</text>
+    </view>
+  </view>
+
+  <view class="days-selector">
+    <scroll-view scroll-x class="days-scroll" enhanced show-scrollbar="false">
+      <view wx:for="{{dateList}}" wx:key="index"
+        class="day-tab {{currentDateIndex === index ? 'active' : ''}}"
+        data-index="{{index}}" bindtap="selectDate">
+        <text class="day-tab-label">Day {{index + 1}}</text>
+        <text class="day-tab-date">{{item.month}}/{{item.day}}</text>
+        <text class="day-tab-weekday">{{item.weekday}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="timeline-container">
+    <view class="timeline-header">
+      <text class="timeline-title">日程安排</text>
+      <view class="header-actions">
+        <view class="add-btn" bindtap="showAddDialog">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="schedule-list" wx:if="{{currentDaySchedule.length > 0}}">
+      <view wx:for="{{currentDaySchedule}}" wx:key="id" class="schedule-card glass-card">
+        <view class="schedule-left">
+          <view class="time-badge">
+            <text class="time-text">{{item.startTime}}</text>
+          </view>
+          <view class="timeline-connector">
+            <view class="dot"></view>
+            <view class="line"></view>
+          </view>
+        </view>
+        <view class="schedule-main" catchtap="onScheduleTap" data-index="{{index}}">
+          <view class="schedule-type-icon">
+            <text wx:if="{{item.type === 'attraction'}}">🏛️</text>
+            <text wx:if="{{item.type === 'restaurant'}}">🍜</text>
+            <text wx:if="{{item.type === 'transport'}}">🚗</text>
+            <text wx:if="{{item.type === 'hotel'}}">🏨</text>
+          </view>
+          <view class="schedule-info-block">
+            <text class="schedule-name">{{item.name}}</text>
+            <text class="schedule-time-range">{{item.startTime}} - {{item.endTime}}</text>
+            <text class="schedule-detail" wx:if="{{item.detail}}">{{item.detail}}</text>
+          </view>
+          <view class="schedule-actions">
+            <view class="action-icon" catchtap="moveUp" data-index="{{index}}" wx:if="{{index > 0}}">↑</view>
+            <view class="action-icon" catchtap="moveDown" data-index="{{index}}" wx:if="{{index < currentDaySchedule.length - 1}}">↓</view>
+            <text class="arrow-icon">›</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{currentDaySchedule.length === 0}}" class="empty-schedule">
+      <text class="empty-icon">📅</text>
+      <text class="empty-text">暂无日程安排</text>
+      <text class="empty-hint">点击上方 + 添加行程</text>
+    </view>
+
+    <view wx:if="{{currentDaySchedule.length > 0}}" class="add-meal-section">
+      <view class="meal-toggle-btn" bindtap="toggleMealSection">
+        <text>🍽️ 餐饮建议</text>
+        <text class="toggle-arrow">{{showMealSection ? '↑' : '↓'}}</text>
+      </view>
+      <view wx:if="{{showMealSection}}" class="meal-grid">
+        <view wx:for="{{mealSuggestions}}" wx:key="index" class="meal-chip" data-meal="{{item}}" catchtap="addMealToSchedule">
+          <text class="meal-time">{{item.mealTime}}</text>
+          <text class="meal-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showDetailDialog}}" class="modal-overlay" catchtap="hideDetailDialog">
+    <view class="modal-sheet" catchtap="preventBubble">
+      <view class="sheet-handle-bar"></view>
+      <view class="modal-header">
+        <text class="modal-title">行程详情</text>
+        <view class="close-btn" catchtap="hideDetailDialog">✕</view>
+      </view>
+      
+      <view wx:if="{{selectedSchedule}}" class="modal-content">
+        <view class="detail-type-row">
+          <view class="detail-type-badge {{selectedSchedule.type}}">
+            <text wx:if="{{selectedSchedule.type === 'attraction'}}">🏛️ 景点</text>
+            <text wx:if="{{selectedSchedule.type === 'restaurant'}}">🍜 餐饮</text>
+            <text wx:if="{{selectedSchedule.type === 'transport'}}">🚗 交通</text>
+            <text wx:if="{{selectedSchedule.type === 'hotel'}}">🏨 住宿</text>
+          </view>
+        </view>
+        
+        <view class="detail-main-name">{{selectedSchedule.name}}</view>
+        
+        <view class="detail-info-list">
+          <view class="detail-info-item">
+            <text class="info-icon">⏰</text>
+            <text class="info-label">时间</text>
+            <text class="info-value">{{selectedSchedule.startTime}} - {{selectedSchedule.endTime}}</text>
+          </view>
+          
+          <view class="detail-info-item">
+            <text class="info-icon">📍</text>
+            <text class="info-label">地点</text>
+            <text class="info-value">{{selectedSchedule.detail || selectedSchedule.address || '未设置'}}</text>
+          </view>
+          
+          <view class="detail-info-item" wx:if="{{selectedSchedule.notes}}">
+            <text class="info-icon">📝</text>
+            <text class="info-label">备注</text>
+            <text class="info-value">{{selectedSchedule.notes}}</text>
+          </view>
+        </view>
+        
+        <view class="detail-activities-section" wx:if="{{selectedSchedule.poi && selectedSchedule.poi.activities}}">
+          <text class="section-label">建议活动</text>
+          <view class="activities-wrap">
+            <text wx:for="{{selectedSchedule.poi.activities}}" wx:key="index" class="activity-chip">{{item}}</text>
+          </view>
+        </view>
+        
+        <view class="detail-tips-section" wx:if="{{selectedSchedule.poi && selectedSchedule.poi.tips}}">
+          <text class="section-label">游览提示</text>
+          <text class="tips-content">{{selectedSchedule.poi.tips}}</text>
+        </view>
+        
+        <view class="modal-actions">
+          <view class="action-btn edit-btn" catchtap="editSchedule">
+            <text>编辑</text>
+          </view>
+          <view class="action-btn delete-btn" catchtap="deleteSchedule">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showAddDialog}}" class="modal-overlay" catchtap="hideAddDialog">
+    <view class="modal-sheet add-sheet" catchtap="preventBubble">
+      <view class="sheet-handle-bar"></view>
+      <view class="modal-header">
+        <text class="modal-title">{{isEditing ? '编辑行程' : '添加行程'}}</text>
+        <view class="close-btn" catchtap="hideAddDialog">✕</view>
+      </view>
+      
+      <scroll-view scroll-y class="add-form">
+        <view class="form-section">
+          <text class="form-label">类型</text>
+          <view class="type-grid">
+            <view wx:for="{{scheduleTypes}}" wx:key="index" 
+              class="type-btn {{newSchedule.type === item.value ? 'active' : ''}}"
+              data-type="{{item.value}}" catchtap="selectType">
+              <text class="type-icon">{{item.icon}}</text>
+              <text class="type-text">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="form-section">
+          <text class="form-label">名称</text>
+          <input class="form-input" placeholder="请输入名称" value="{{newSchedule.name}}" bindinput="inputName"/>
+        </view>
+
+        <view class="form-section">
+          <text class="form-label">时间</text>
+          <view class="time-picker-row">
+            <picker mode="time" value="{{newSchedule.startTime}}" bindchange="bindStartTimeChange">
+              <view class="time-picker-btn">
+                <text>{{newSchedule.startTime}}</text>
+              </view>
+            </picker>
+            <text class="time-separator">至</text>
+            <picker mode="time" value="{{newSchedule.endTime}}" bindchange="bindEndTimeChange">
+              <view class="time-picker-btn">
+                <text>{{newSchedule.endTime}}</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="form-section">
+          <text class="form-label">地点/地址</text>
+          <input class="form-input" placeholder="请输入地点或地址" value="{{newSchedule.detail}}" bindinput="inputDetail"/>
+        </view>
+
+        <view class="form-section">
+          <text class="form-label">备注</text>
+          <input class="form-input" placeholder="请输入备注信息（选填）" value="{{newSchedule.notes}}" bindinput="inputNotes"/>
+        </view>
+
+        <view class="form-section" wx:if="{{newSchedule.type === 'attraction' && allPois.length > 0}}">
+          <text class="form-label">从景点库选择</text>
+          <scroll-view scroll-x class="poi-scroll">
+            <view wx:for="{{allPois}}" wx:key="title"
+              class="poi-chip {{newSchedule.poiTitle === item.title ? 'active' : ''}}"
+              data-poi="{{item}}" catchtap="selectPoi">
+              <text>{{item.title}}</text>
+            </view>
+          </scroll-view>
+        </view>
+      </scroll-view>
+      
+      <view class="form-footer">
+        <view class="cancel-btn" catchtap="hideAddDialog">
+          <text>取消</text>
+        </view>
+        <view class="confirm-btn" catchtap="confirmAdd">
+          <text>确认</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

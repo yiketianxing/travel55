@@ -1,0 +1,239 @@
+.detail-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #E6E0F0, #F5E6ED, #E0F0ED);
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  top: 44px;
+  left: 20px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.8);
+  font-size: 14px;
+  color: #1D1D1F;
+}
+
+.detail-image {
+  width: 100%;
+  height: 280px;
+}
+
+.detail-content {
+  padding: 24px 20px 60px;
+  margin-top: -20px;
+  background: linear-gradient(135deg, #E6E0F0, #F5E6ED, #E0F0ED);
+  border-radius: 24px 24px 0 0;
+  position: relative;
+}
+
+.detail-header {
+  margin-bottom: 20px;
+}
+
+.detail-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1D1D1F;
+  display: block;
+  line-height: 1.2;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.meta-item {
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  background: rgba(255,255,255,0.7);
+}
+
+.meta-item.category {
+  background: rgba(184,168,216,0.15);
+  color: #B8A8D8;
+  font-weight: 500;
+}
+
+.info-card {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #666;
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #1D1D1F;
+  flex: 1;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1D1D1F;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.section-content {
+  padding: 0;
+}
+
+.desc-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333;
+  display: block;
+}
+
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-item {
+  padding: 16px;
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.activity-icon {
+  font-size: 16px;
+}
+
+.activity-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1D1D1F;
+}
+
+.activity-tip {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  display: block;
+  padding-left: 26px;
+}
+
+.route-suggestion {
+  padding: 16px;
+}
+
+.route-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.tip-box {
+  padding: 16px;
+}
+
+.tip-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.restaurant-item {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.restaurant-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.restaurant-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.restaurant-distance {
+  font-size: 12px;
+  color: #8E8E93;
+}
+
+.restaurant-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 4px 10px;
+  background: rgba(184,168,216,0.1);
+  border-radius: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.nav-section {
+  margin-top: 30px;
+  padding-bottom: 30px;
+}
+
+.navigate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  background: linear-gradient(135deg, #B8A8D8, #E8B8CD, #A8D8CE);
+  border-radius: 16px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-icon {
+  font-size: 18px;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
